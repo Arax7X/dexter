@@ -20,7 +20,7 @@ npm test           # unit tests
 npm run test:e2e   # loads the extension in Chrome and tests it end to end
 ```
 
-Set `CHROME_PATH` if Chrome is not at `/usr/bin/google-chrome`. To refresh the README screenshots, run `SCREENSHOTS=1 npm run test:e2e`.
+The end-to-end suite needs Chrome for Testing or Chromium, because branded Google Chrome no longer loads unpacked extensions from the command line. Install it with `npx @puppeteer/browsers install chrome@stable` and set `CHROME_PATH` to the path it prints. To refresh the README screenshots, run `SCREENSHOTS=1 npm run test:e2e`.
 
 ## Guidelines
 

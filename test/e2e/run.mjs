@@ -62,7 +62,14 @@ const step = async (name, fn) => {
 };
 
 try {
-  const sw = await browser.waitForTarget((t) => t.type() === 'service_worker', { timeout: 15000 });
+  const sw = await browser
+    .waitForTarget((t) => t.type() === 'service_worker', { timeout: 15000 })
+    .catch(() => {
+      throw new Error(
+        'The extension did not load. Branded Google Chrome ignores --load-extension; point CHROME_PATH at ' +
+          'Chrome for Testing (npx @puppeteer/browsers install chrome@stable) or Chromium.'
+      );
+    });
   const id = new URL(sw.url()).host;
   const extUrl = (p) => `chrome-extension://${id}/src/${p}`;
 
