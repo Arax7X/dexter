@@ -23,12 +23,12 @@
 
   <section class="toolbar">
     <div id="chips" class="chips"></div>
-    <input id="search" class="search" type="search" placeholder="Filter by name or alt text" />
+    <input id="search" class="search" type="search" placeholder="Filter by name or alt text" aria-label="Filter media" />
     <label class="range">
       <span>Min size <b id="min-label" class="mono"></b></span>
       <input id="min" type="range" min="0" max="1200" step="16" />
     </label>
-    <select id="sort" class="btn">
+    <select id="sort" class="btn" aria-label="Sort order">
       <option value="page">Page order</option>
       <option value="size">Largest first</option>
       <option value="name">Name A–Z</option>
@@ -36,11 +36,11 @@
     <div class="sel">
       <button id="select-all" class="btn">Select all</button>
       <button id="select-none" class="btn">Clear</button>
-      <span id="selected" class="muted mono"></span>
+      <span id="selected" class="muted mono" aria-live="polite"></span>
     </div>
   </section>
 
-  <section id="job" class="job" hidden>
+  <section id="job" class="job" role="status" aria-live="polite" hidden>
     <div class="progress"><div id="bar"></div></div>
     <div id="job-text" class="muted mono"></div>
   </section>

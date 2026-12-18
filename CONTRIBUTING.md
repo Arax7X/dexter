@@ -1,0 +1,39 @@
+# Contributing to Atlas Grab
+
+Thanks for helping out. Bug reports, ideas and pull requests are all welcome.
+
+## Setup
+
+```bash
+git clone https://github.com/Arax7X/atlas-grab
+cd atlas-grab
+npm install
+```
+
+Load the folder as an unpacked extension in `chrome://extensions` (Developer mode on). After a code change, press the reload icon on the extension's card.
+
+## Before you open a pull request
+
+```bash
+npm run check      # syntax, manifest and version checks
+npm test           # unit tests
+npm run test:e2e   # loads the extension in Chrome and tests it end to end
+```
+
+Set `CHROME_PATH` if Chrome is not at `/usr/bin/google-chrome`. To refresh the README screenshots, run `SCREENSHOTS=1 npm run test:e2e`.
+
+## Guidelines
+
+- No runtime dependencies. The extension ships plain ES modules with no build step.
+- Keep permissions minimal. New host access must stay optional and be requested when the user needs it.
+- Every interactive element must work with a keyboard and have an accessible name.
+- Add a test for a new scanner rule or helper, and a line to `CHANGELOG.md` under **Unreleased**.
+- One topic per pull request, with a short description of what changed and why.
+
+## Releasing
+
+1. Move the **Unreleased** notes in `CHANGELOG.md` under a new version heading.
+2. Bump `version` in both `manifest.json` and `package.json`.
+3. Commit, then tag and push: `git tag v0.3.0 && git push --tags`.
+
+The release workflow tests, packages and publishes the GitHub release automatically.

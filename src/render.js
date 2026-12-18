@@ -3,6 +3,8 @@ import { KIND_LABEL, sizeLabel } from './lib/core.js';
 /** Renders filter chips and calls onPick(kind) when one is clicked. */
 export function renderChips(container, counts, active, onPick) {
   container.textContent = '';
+  container.setAttribute('role', 'toolbar');
+  container.setAttribute('aria-label', 'Filter by type');
   for (const kind of ['all', 'image', 'video', 'audio', 'document']) {
     if (kind !== 'all' && !counts[kind]) continue;
     const chip = document.createElement('button');
@@ -24,8 +26,13 @@ export function renderGrid(container, items, selected, onToggle, { autoplay = fa
   const frag = document.createDocumentFragment();
   for (const item of items) {
     const card = document.createElement('div');
-    card.className = 'card' + (selected.has(item.url) ? ' selected' : '');
+    const isSelected = selected.has(item.url);
+    card.className = 'card' + (isSelected ? ' selected' : '');
     card.title = item.alt ? `${item.alt}\n${item.url}` : item.url;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'checkbox');
+    card.setAttribute('aria-checked', String(isSelected));
+    card.setAttribute('aria-label', describe(item));
 
     if (item.kind === 'image') {
       const img = document.createElement('img');
@@ -33,9 +40,9 @@ export function renderGrid(container, items, selected, onToggle, { autoplay = fa
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
       img.src = item.url;
-      img.alt = item.alt || '';
+      img.alt = '';
       img.addEventListener('load', () => {
-        if (!item.width && img.naturalWidth) {
+        if (img.naturalWidth && (img.naturalWidth !== item.width || img.naturalHeight !== item.height)) {
           item.width = img.naturalWidth;
           item.height = img.naturalHeight;
           const badge = card.querySelector('.badge');
@@ -83,11 +90,32 @@ export function renderGrid(container, items, selected, onToggle, { autoplay = fa
     badge.textContent = sizeLabel(item);
     card.append(badge);
 
-    card.addEventListener('click', () => {
+    const flip = () => {
       onToggle(item);
-      card.classList.toggle('selected', selected.has(item.url));
+      const on = selected.has(item.url);
+      card.classList.toggle('selected', on);
+      card.setAttribute('aria-checked', String(on));
+    };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flip();
+      }
     });
     frag.append(card);
   }
   container.append(frag);
+}
+
+function describe(item) {
+  let name = '';
+  try {
+    name = decodeURIComponent(new URL(item.url).pathname.split('/').pop() || '');
+  } catch {
+    name = '';
+  }
+  const label = item.kind === 'document' ? 'file' : item.kind;
+  const size = sizeLabel(item);
+  return [item.alt || name || label, label, size].filter(Boolean).join(', ');
 }

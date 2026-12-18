@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Atlas Grab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find every image, video, audio file and document on a page, then download what you pick, one by one or as a ZIP.",
   "permissions": ["activeTab", "scripting", "downloads", "storage"],
   "optional_host_permissions": ["<all_urls>"],

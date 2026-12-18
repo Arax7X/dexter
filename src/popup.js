@@ -104,6 +104,18 @@ async function init() {
   $('gallery').addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL(`src/gallery.html?tab=${state.tab.id}`) });
   });
+  document.addEventListener('keydown', (e) => {
+    const typing = document.activeElement === $('search');
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      $('search').focus();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a' && !typing) {
+      e.preventDefault();
+      $('toggle-all').click();
+    } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !$('download').disabled) {
+      $('download').click();
+    }
+  });
   $('download').addEventListener('click', async () => {
     const items = state.scan.items.filter((i) => state.selected.has(i.url));
     $('download').disabled = true;

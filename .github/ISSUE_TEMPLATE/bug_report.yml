@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page where it happens
+      description: A public URL helps a lot (leave it out if the page is private).
+  - type: input
+    id: versions
+    attributes:
+      label: Atlas Grab and Chrome versions
+      placeholder: "Atlas Grab 0.2.0, Chrome 158"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Right-click the popup → Inspect → Console. Paste anything red.
+      render: text

@@ -76,7 +76,11 @@ export function scanPage() {
   };
 
   for (const img of document.images) {
-    const meta = { width: img.naturalWidth, height: img.naturalHeight, alt: img.alt, source: 'img' };
+    // With srcset the natural size is density-adjusted, so it isn't the file's real size.
+    const responsive = img.hasAttribute('srcset');
+    const meta = responsive
+      ? { alt: img.alt, source: 'img' }
+      : { width: img.naturalWidth, height: img.naturalHeight, alt: img.alt, source: 'img' };
     add(img.currentSrc || img.src, 'image', meta);
     const big = largestFromSrcset(img.getAttribute('srcset'));
     if (big) add(big, 'image', { alt: img.alt, source: 'srcset' });
