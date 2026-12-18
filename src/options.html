@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Atlas Grab · Settings</title>
+  <link rel="icon" href="../icons/icon32.png" />
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    main { max-width: 620px; margin: 0 auto; padding: 40px 24px; }
+    h1 { font-size: 24px; margin: 10px 0 24px; }
+    fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 0 0 16px; background: var(--panel); }
+    legend { padding: 0 6px; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    label.row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+    input[type='checkbox'] { accent-color: var(--cyan); width: 16px; height: 16px; }
+    input[type='text'], input[type='number'] { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .preview { font-family: var(--mono); color: var(--cyan); }
+    .bar { display: flex; gap: 10px; align-items: center; }
+    #saved { color: var(--cyan); opacity: 0; transition: opacity 0.2s; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="dot"></span><span class="name">ATLAS GRAB</span></div>
+    <h1>Settings</h1>
+
+    <fieldset>
+      <legend>Show</legend>
+      <label class="row"><input type="checkbox" data-kind="image" /> Images</label>
+      <label class="row"><input type="checkbox" data-kind="video" /> Video</label>
+      <label class="row"><input type="checkbox" data-kind="audio" /> Audio</label>
+      <label class="row"><input type="checkbox" data-kind="document" /> Files (PDF, ZIP, CSV, Office docs…)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Images</legend>
+      <label for="min">Hide images smaller than (px, longest side)</label>
+      <input id="min" type="number" min="0" max="4000" step="1" />
+      <label class="row"><input id="unknown" type="checkbox" /> Hide images whose size is unknown</label>
+      <div class="hint">Skips icons, spacers and tracking pixels.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Saving</legend>
+      <label for="folder">Folder inside your Downloads</label>
+      <input id="folder" type="text" spellcheck="false" />
+      <div class="hint">Use <span class="mono">{domain}</span> and <span class="mono">{date}</span>. Example: <span id="preview" class="preview"></span></div>
+    </fieldset>
+
+    <div class="bar">
+      <button id="save" class="btn primary">Save</button>
+      <button id="reset" class="btn">Reset</button>
+      <span id="saved">Saved</span>
+    </div>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

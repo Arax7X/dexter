@@ -1,0 +1,13 @@
+{
+  "name": "atlas-grab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that finds and downloads the media on any page.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "pack": "zip -r atlas-grab.zip manifest.json icons src -x '*.DS_Store'"
+  },
+  "author": "Anastacia (Arax7X)",
+  "license": "MIT"
+}

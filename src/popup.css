@@ -1,0 +1,26 @@
+body { width: 400px; min-height: 420px; display: flex; flex-direction: column; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px 6px;
+}
+.head-actions { display: flex; gap: 4px; }
+.icon-btn {
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid transparent; background: transparent; cursor: pointer; color: var(--muted);
+}
+.icon-btn:hover { border-color: var(--line); color: var(--text); }
+
+.page { padding: 0 14px 10px; }
+.page-title { font-size: 15px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.controls { padding: 0 14px 10px; display: grid; gap: 8px; }
+
+main { flex: 1; padding: 0 14px; overflow-y: auto; max-height: 360px; }
+.grid { grid-template-columns: repeat(4, 1fr); padding-bottom: 10px; }
+
+footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel);
+}
+.selection, .footer-actions { display: flex; align-items: center; gap: 8px; }

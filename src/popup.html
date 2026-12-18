@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Atlas Grab</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span><span class="name">ATLAS GRAB</span></div>
+    <div class="head-actions">
+      <button id="rescan" class="icon-btn" title="Scan again">↻</button>
+      <button id="options" class="icon-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <section class="page">
+    <div id="page-title" class="page-title">Scanning…</div>
+    <div id="page-host" class="muted mono"></div>
+  </section>
+
+  <section class="controls">
+    <div id="chips" class="chips"></div>
+    <input id="search" class="search" type="search" placeholder="Filter by name or alt text" />
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <footer>
+    <div class="selection">
+      <button id="toggle-all" class="btn">Select all</button>
+      <span id="selected" class="muted mono">0 selected</span>
+    </div>
+    <div class="footer-actions">
+      <button id="gallery" class="btn">Gallery</button>
+      <button id="download" class="btn primary" disabled>Download</button>
+    </div>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
