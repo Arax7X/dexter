@@ -34,6 +34,6 @@ The end-to-end suite needs Chrome for Testing or Chromium, because branded Googl
 
 1. Move the **Unreleased** notes in `CHANGELOG.md` under a new version heading.
 2. Bump `version` in both `manifest.json` and `package.json`.
-3. Commit, then tag and push: `git tag v0.3.0 && git push --tags`.
+3. Commit and push, then publish a release named after the version (for example `v0.3.0`) on GitHub's **Releases** page, or run `gh release create v0.3.0`.
 
-The release workflow tests, packages and publishes the GitHub release automatically.
+The release workflow tests and packages the extension, then attaches the ZIP to that release automatically.

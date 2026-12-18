@@ -1,10 +1,21 @@
 name: Release
 
+# Runs once per release. Publish a release on GitHub (or `gh release create vX.Y.Z`)
+# and the built files are attached to it automatically.
 on:
-  push:
-    tags: ['v*']
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild, e.g. v0.1.0
+        required: true
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
 
 permissions:
   contents: write
@@ -14,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,15 +45,15 @@ jobs:
       - name: Check tag matches manifest version
         run: |
           VERSION=$(node -p "require('./manifest.json').version")
-          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match manifest v$VERSION"; exit 1; }
+          test "v$VERSION" = "$TAG" || { echo "Tag $TAG does not match manifest v$VERSION"; exit 1; }
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES=$(awk "/^## \[${GITHUB_REF_NAME#v}\]/{flag=1;next}/^## \[/{flag=0}flag" CHANGELOG.md)
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
-            gh release edit "$GITHUB_REF_NAME" --notes "$NOTES"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Atlas Grab $GITHUB_REF_NAME" --notes "$NOTES"
+            gh release create "$TAG" dist/*.zip --title "Atlas Grab $TAG" --notes "$NOTES"
           fi
