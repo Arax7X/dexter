@@ -41,6 +41,14 @@
     </fieldset>
 
     <fieldset>
+      <legend>Hover button</legend>
+      <label class="row"><input id="hover" type="checkbox" /> Show a <b>Save</b> button when you hover over an image on any page</label>
+      <label for="hover-min">Only for images at least this big (px, longest side)</label>
+      <input id="hover-min" type="number" min="0" max="4000" step="1" />
+      <div class="hint" id="hover-hint">Turning this on asks Chrome for access to the sites you visit, so the button can appear there. Atlas Grab still reads nothing until you hover over an image. Turn it off to give that access back.</div>
+    </fieldset>
+
+    <fieldset>
       <legend>Saving</legend>
       <label for="folder">Folder inside your Downloads</label>
       <input id="folder" type="text" spellcheck="false" />

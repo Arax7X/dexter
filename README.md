@@ -23,8 +23,9 @@ Most "download all images" extensions miss half the page or ask to read every si
 | --- | --- |
 | 🔍 **Deep scan** | `<img>` tags, the largest `srcset` / `<picture>` variant, lazy-load attributes, CSS backgrounds, video and audio sources, posters, Open Graph images, file links (PDF, ZIP, CSV, Office…), including content inside iframes |
 | 🗂️ **Tidy downloads** | Saved to a folder you choose, for example `Atlas Grab/{domain}/{date}`, with clean file names and duplicates numbered automatically |
+| 🖱️ **Hover to save** | Optional: a small **Save** button appears in the corner of any large image you hover over, so one click saves it |
 | 📦 **One-click ZIP** | A built-in ZIP writer bundles your selection into one file. It fetches 4 files at a time, shows progress, and skips any that fail |
-| 🔒 **Private by design** | No background script, no tracking, no access to all sites by default. See the [privacy policy](PRIVACY.md) |
+| 🔒 **Private by design** | No tracking, and no access to the sites you visit unless you switch on a feature that needs it. See the [privacy policy](PRIVACY.md) |
 | ⌨️ **Keyboard first** | Every control works with the keyboard and a screen reader |
 
 ## Usage
@@ -45,6 +46,10 @@ Most "download all images" extensions miss half the page or ask to read every si
 | <kbd>Ctrl/⌘</kbd>+<kbd>Enter</kbd> | Download the selection |
 
 Set the file types, the minimum image size and the download folder in **Settings**.
+
+**Hover button.** Turn on **Show a Save button when you hover over an image** in Settings. After that, hovering over any image of at least 120px (you can change the size) shows a Save button, and one click saves the image to your Atlas Grab folder.
+
+<img src="docs/hover.png" alt="The hover Save button in the corner of an image" width="440">
 
 <br clear="right">
 
@@ -67,7 +72,7 @@ It works in Chrome, Edge, Brave, Arc and other Chromium browsers.
 | `activeTab` + `scripting` | Scan the current tab, only when you open Atlas Grab |
 | `downloads` | Save the files you pick |
 | `storage` | Remember your settings and the latest scan |
-| Optional site access | Asked for only when you first save a ZIP, and you can decline |
+| Optional site access | Asked for only when you first save a ZIP or switch on the hover button, and you can decline. Switching the hover button off gives it back |
 
 ## Development
 
@@ -94,7 +99,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and the release process. T
 
 ## Roadmap
 
-- [ ] Hover button to save a single image straight from the page
+- [x] Hover button to save a single image straight from the page
 - [ ] Remember selections per site
 - [ ] Firefox build
 - [ ] Chrome Web Store listing

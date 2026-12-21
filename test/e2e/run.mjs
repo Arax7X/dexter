@@ -31,7 +31,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
 // Test copy of the extension: host access is granted up front so no prompt
-// appears, and an empty service worker lets us read the extension id.
+// appears. The extension's own service worker lets us read its id.
 const work = mkdtempSync(join(tmpdir(), 'atlas-grab-e2e-'));
 const ext = join(work, 'ext');
 const downloads = join(work, 'downloads');
@@ -40,9 +40,7 @@ cpSync(join(root, 'src'), join(ext, 'src'), { recursive: true });
 cpSync(join(root, 'icons'), join(ext, 'icons'), { recursive: true });
 const manifest = JSON.parse(readFileSync(join(ext, 'manifest.json'), 'utf8'));
 manifest.host_permissions = ['<all_urls>'];
-manifest.background = { service_worker: 'test-sw.js' };
 writeFileSync(join(ext, 'manifest.json'), JSON.stringify(manifest));
-writeFileSync(join(ext, 'test-sw.js'), '');
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
@@ -164,6 +162,64 @@ try {
     assert.equal(await popup.$eval('#download', (b) => b.textContent), 'Download 2');
     if (process.env.SCREENSHOTS) await popup.screenshot({ path: join(root, 'docs/popup.png') });
     await popup.close();
+  });
+
+  await step('hover button saves a single image', async () => {
+    const options = await browser.newPage();
+    await options.goto(extUrl('options.html'));
+    await sleep(300);
+    await options.click('#hover');
+    await sleep(500);
+    const registered = await options.evaluate(async () =>
+      (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id)
+    );
+    assert.deepEqual(registered, ['atlas-grab-hover']);
+    await options.close();
+
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1100, height: 900 });
+    const pcdp = await page.target().createCDPSession();
+    await pcdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
+    await page.goto(`${origin}/index.html`, { waitUntil: 'networkidle0' });
+    await sleep(400);
+    const before = readdirSync(downloads, { recursive: true }).length;
+    const r = await page.$eval('img[alt="Violet moon"]', (img) => {
+      img.scrollIntoView({ block: 'center' });
+      const b = img.getBoundingClientRect();
+      return { x: b.left + b.width / 2, y: b.top + b.height / 2, right: b.right, top: b.top, scrollY };
+    });
+    await page.mouse.move(r.x, r.y);
+    await sleep(200);
+    const shown = await page.$eval('atlas-grab-hover', (h) => h.style.display);
+    assert.equal(shown, 'block', 'hover button did not appear');
+    if (process.env.SCREENSHOTS) await page.screenshot({ path: join(root, 'docs/hover.png'), clip: { x: Math.max(0, r.right - 420), y: r.scrollY + Math.max(0, r.top - 20), width: 440, height: 260 } });
+    await page.mouse.move(r.right - 40, r.top + 23);
+    await page.mouse.click(r.right - 40, r.top + 23);
+    let after = before;
+    for (let i = 0; i < 40 && after === before; i++) {
+      await sleep(150);
+      after = readdirSync(downloads, { recursive: true }).filter((f) => !f.endsWith('.crdownload')).length;
+    }
+    assert.ok(after > before, 'clicking the hover button downloaded nothing');
+
+    // A click faked by the page must not download anything.
+    const count = after;
+    await page.evaluate(() => document.querySelector('atlas-grab-hover').dispatchEvent(new MouseEvent('click')));
+    await sleep(600);
+    assert.equal(readdirSync(downloads, { recursive: true }).filter((f) => !f.endsWith('.crdownload')).length, count);
+
+    // Small images get no button.
+    await page.mouse.move(5, 5);
+    await sleep(400);
+    const icon = await page.$eval('img[src="icon.png"]', (img) => {
+      img.scrollIntoView({ block: 'center' });
+      const b = img.getBoundingClientRect();
+      return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+    });
+    await page.mouse.move(icon.x, icon.y);
+    await sleep(400);
+    assert.equal(await page.$eval('atlas-grab-hover', (h) => h.style.display), 'none');
+    await page.close();
   });
 
   if (process.env.SCREENSHOTS) {

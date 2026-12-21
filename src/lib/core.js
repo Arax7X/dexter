@@ -8,7 +8,9 @@ export const DEFAULT_SETTINGS = {
   folderTemplate: 'Atlas Grab/{domain}/{date}',
   minSize: 48,
   kinds: { image: true, video: true, audio: true, document: true },
-  hideUnknownSize: false
+  hideUnknownSize: false,
+  hoverButton: false,
+  hoverMinSize: 120
 };
 
 export async function loadSettings() {

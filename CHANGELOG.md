@@ -4,6 +4,17 @@ All notable changes to Atlas Grab are listed here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Optional hover **Save** button: hover over any large image on a page and save it in one click. It's off by default and switched on in Settings, which asks for site access only at that moment.
+- Minimum image size setting for the hover button (default 120px).
+- End-to-end tests for the hover button, including a check that clicks faked by a page's own scripts can't trigger downloads.
+
+### Security
+- The hover button lives in a closed shadow root and only reacts to real user clicks.
+- The service worker only accepts save requests from Atlas Grab's own script running in a tab, and only for `http(s)` and image `data:` URLs.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
@@ -23,6 +34,7 @@ All notable changes to Atlas Grab are listed here. The format follows [Keep a Ch
 ### Added
 - First release: page scanner, popup, gallery with ZIP export, and settings.
 
-[Unreleased]: https://github.com/Arax7X/atlas-grab/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Arax7X/atlas-grab/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Arax7X/atlas-grab/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Arax7X/atlas-grab/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Arax7X/atlas-grab/releases/tag/v0.1.0

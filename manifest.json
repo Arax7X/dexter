@@ -1,10 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Atlas Grab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Find every image, video, audio file and document on a page, then download what you pick, one by one or as a ZIP.",
-  "permissions": ["activeTab", "scripting", "downloads", "storage"],
-  "optional_host_permissions": ["<all_urls>"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
   "action": {
     "default_title": "Atlas Grab",
     "default_popup": "src/popup.html",
@@ -24,8 +31,14 @@
   "options_page": "src/options.html",
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+G" },
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
       "description": "Open Atlas Grab"
     }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
   }
 }
