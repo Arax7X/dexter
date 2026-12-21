@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea for Atlas Grab
+description: Suggest an idea for Dexter
 labels: [enhancement]
 body:
   - type: textarea
@@ -11,4 +11,4 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could Atlas Grab help?
+      label: How could Dexter help?

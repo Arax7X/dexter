@@ -17,8 +17,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Atlas Grab and Chrome versions
-      placeholder: "Atlas Grab 0.2.0, Chrome 158"
+      label: Dexter and Chrome versions
+      placeholder: "Dexter 0.2.0, Chrome 158"
     validations:
       required: true
   - type: textarea

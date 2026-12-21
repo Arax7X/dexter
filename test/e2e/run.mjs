@@ -32,7 +32,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 // Test copy of the extension: host access is granted up front so no prompt
 // appears. The extension's own service worker lets us read its id.
-const work = mkdtempSync(join(tmpdir(), 'atlas-grab-e2e-'));
+const work = mkdtempSync(join(tmpdir(), 'dexter-e2e-'));
 const ext = join(work, 'ext');
 const downloads = join(work, 'downloads');
 cpSync(join(root, 'manifest.json'), join(ext, 'manifest.json'));
@@ -84,7 +84,7 @@ try {
     origin
   );
 
-  console.log('Atlas Grab end-to-end');
+  console.log('Dexter end-to-end');
 
   let scan;
   await step('scans the page, its iframe, srcset, lazy images, backgrounds and links', async () => {
@@ -173,7 +173,7 @@ try {
     const registered = await options.evaluate(async () =>
       (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id)
     );
-    assert.deepEqual(registered, ['atlas-grab-hover']);
+    assert.deepEqual(registered, ['dexter-hover']);
     await options.close();
 
     const page = await browser.newPage();
@@ -190,7 +190,7 @@ try {
     });
     await page.mouse.move(r.x, r.y);
     await sleep(200);
-    const shown = await page.$eval('atlas-grab-hover', (h) => h.style.display);
+    const shown = await page.$eval('dexter-hover', (h) => h.style.display);
     assert.equal(shown, 'block', 'hover button did not appear');
     if (process.env.SCREENSHOTS) await page.screenshot({ path: join(root, 'docs/hover.png'), clip: { x: Math.max(0, r.right - 420), y: r.scrollY + Math.max(0, r.top - 20), width: 440, height: 260 } });
     await page.mouse.move(r.right - 40, r.top + 23);
@@ -204,7 +204,7 @@ try {
 
     // A click faked by the page must not download anything.
     const count = after;
-    await page.evaluate(() => document.querySelector('atlas-grab-hover').dispatchEvent(new MouseEvent('click')));
+    await page.evaluate(() => document.querySelector('dexter-hover').dispatchEvent(new MouseEvent('click')));
     await sleep(600);
     assert.equal(readdirSync(downloads, { recursive: true }).filter((f) => !f.endsWith('.crdownload')).length, count);
 
@@ -218,7 +218,7 @@ try {
     });
     await page.mouse.move(icon.x, icon.y);
     await sleep(400);
-    assert.equal(await page.$eval('atlas-grab-hover', (h) => h.style.display), 'none');
+    assert.equal(await page.$eval('dexter-hover', (h) => h.style.display), 'none');
     await page.close();
   });
 

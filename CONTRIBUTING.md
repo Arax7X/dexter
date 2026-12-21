@@ -1,12 +1,12 @@
-# Contributing to Atlas Grab
+# Contributing to Dexter
 
 Thanks for helping out. Bug reports, ideas and pull requests are all welcome.
 
 ## Setup
 
 ```bash
-git clone https://github.com/Arax7X/atlas-grab
-cd atlas-grab
+git clone https://github.com/Arax7X/dexter
+cd dexter
 npm install
 ```
 

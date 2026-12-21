@@ -1,7 +1,8 @@
 // Turning the hover save button on and off.
 import { loadSettings, saveSettings } from './core.js';
 
-const SCRIPT_ID = 'atlas-grab-hover';
+const SCRIPT_ID = 'dexter-hover';
+const LEGACY_IDS = ['atlas-grab-hover']; // registered by versions before the rename
 const ORIGINS = { origins: ['<all_urls>'] };
 
 async function registered() {
@@ -52,6 +53,8 @@ export async function setHoverEnabled(on) {
 
 /** Makes the registration match the saved setting and current permissions. */
 export async function syncHoverScript() {
+  const legacy = await chrome.scripting.getRegisteredContentScripts({ ids: LEGACY_IDS });
+  if (legacy.length) await chrome.scripting.unregisterContentScripts({ ids: legacy.map((s) => s.id) });
   const settings = await loadSettings();
   const hasAccess = await chrome.permissions.contains(ORIGINS);
   if (settings.hoverButton && hasAccess) {

@@ -1,6 +1,6 @@
 {
-  "name": "atlas-grab",
-  "version": "0.3.0",
+  "name": "dexter",
+  "version": "0.4.0",
   "private": true,
   "description": "Chrome extension that finds and downloads the media on any page.",
   "type": "module",
@@ -20,6 +20,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Arax7X/atlas-grab"
+    "url": "https://github.com/Arax7X/dexter"
   }
 }

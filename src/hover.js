@@ -2,8 +2,8 @@
 // in Settings (which also grants the optional site access it needs).
 // Plain script, not a module: content scripts registered this way can't import.
 (() => {
-  if (window.__atlasGrabHover) return;
-  window.__atlasGrabHover = true;
+  if (window.__dexterHover) return;
+  window.__dexterHover = true;
 
   const MIN_SIZE = 120; // ignore icons, avatars and other small images
   let minSize = MIN_SIZE;
@@ -12,7 +12,7 @@
   });
 
   // A closed shadow root keeps page styles and scripts away from the button.
-  const host = document.createElement('atlas-grab-hover');
+  const host = document.createElement('dexter-hover');
   host.style.cssText = 'all: initial; position: fixed; z-index: 2147483647; top: 0; left: 0; display: none;';
   const root = host.attachShadow({ mode: 'closed' });
   root.innerHTML = `
@@ -32,7 +32,7 @@
       svg { width: 14px; height: 14px; }
       @media (prefers-reduced-motion: reduce) { button { transition: none; } }
     </style>
-    <button type="button" aria-label="Save image with Atlas Grab">
+    <button type="button" aria-label="Save image with Dexter">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13.5h10"/>
       </svg>
@@ -104,7 +104,7 @@
     label.textContent = 'Saving…';
     try {
       const res = await chrome.runtime.sendMessage({
-        type: 'atlas-grab:save',
+        type: 'dexter:save',
         url: sourceOf(target),
         alt: target.alt || '',
         pageUrl: location.href

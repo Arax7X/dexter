@@ -1,4 +1,4 @@
-// Builds dist/atlas-grab-<version>.zip for the Chrome Web Store,
+// Builds dist/dexter-<version>.zip for the Chrome Web Store,
 // using the extension's own ZIP writer (no zip tool needed).
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -16,6 +16,6 @@ const files = ['manifest.json', ...walk('icons'), ...walk('src')]
   .map((f) => ({ name: relative('.', f).split('\\').join('/'), data: new Uint8Array(readFileSync(f)) }));
 
 mkdirSync('dist', { recursive: true });
-const out = `dist/atlas-grab-${version}.zip`;
+const out = `dist/dexter-${version}.zip`;
 writeFileSync(out, createZip(files));
 console.log(`✓ ${out} (${files.length} files)`);

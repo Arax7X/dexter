@@ -5,7 +5,7 @@ export const KINDS = ['image', 'video', 'audio', 'document'];
 export const KIND_LABEL = { all: 'All', image: 'Images', video: 'Video', audio: 'Audio', document: 'Files' };
 
 export const DEFAULT_SETTINGS = {
-  folderTemplate: 'Atlas Grab/{domain}/{date}',
+  folderTemplate: 'Dexter/{domain}/{date}',
   minSize: 48,
   kinds: { image: true, video: true, audio: true, document: true },
   hideUnknownSize: false,
@@ -95,7 +95,7 @@ export async function downloadItems(items, scan, settings) {
       });
       ok++;
     } catch (err) {
-      console.warn('Atlas Grab: download failed', items[i].url, err);
+      console.warn('Dexter: download failed', items[i].url, err);
     }
   }
   return ok;

@@ -105,7 +105,7 @@ async function saveZip() {
         results[i] = await fetchBytes(items[i]);
       } catch (err) {
         failed++;
-        console.warn('Atlas Grab: could not fetch', items[i].url, err);
+        console.warn('Dexter: could not fetch', items[i].url, err);
       }
       done++;
       job(`Fetching ${done}/${items.length}${failed ? ` · ${failed} failed` : ''}`, done / items.length);
@@ -154,7 +154,7 @@ function showHeader() {
   $('title').textContent = state.scan.title || 'Untitled page';
   $('source').textContent = state.scan.pageUrl;
   $('source').href = state.scan.pageUrl;
-  document.title = `Atlas Grab · ${hostOf(state.scan.pageUrl)}`;
+  document.title = `Dexter · ${hostOf(state.scan.pageUrl)}`;
 }
 
 async function init() {

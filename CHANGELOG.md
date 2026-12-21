@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to Atlas Grab are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+All notable changes to Dexter (called Atlas Grab before 0.4.0) are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-21
+
+### Changed
+- Renamed from Atlas Grab to **Dexter**: the extension, the repository (github.com/Arax7X/dexter) and the default download folder (`Dexter/{domain}/{date}`). Your existing settings, including a custom folder, carry over.
+- If you'd switched on the hover button, it keeps working after the update.
 
 ## [0.3.0] - 2026-12-21
 
@@ -34,7 +40,8 @@ All notable changes to Atlas Grab are listed here. The format follows [Keep a Ch
 ### Added
 - First release: page scanner, popup, gallery with ZIP export, and settings.
 
-[Unreleased]: https://github.com/Arax7X/atlas-grab/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/Arax7X/atlas-grab/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/Arax7X/atlas-grab/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Arax7X/atlas-grab/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Arax7X/dexter/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Arax7X/dexter/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/Arax7X/dexter/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Arax7X/dexter/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Arax7X/dexter/releases/tag/v0.1.0

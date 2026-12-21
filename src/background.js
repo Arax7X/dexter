@@ -5,7 +5,7 @@ import { loadSettings } from './lib/core.js';
 import { syncHoverScript } from './lib/hover-setup.js';
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  if (!msg || msg.type !== 'atlas-grab:save') return false;
+  if (!msg || msg.type !== 'dexter:save') return false;
   // Only accept requests from our own content script running in a tab.
   if (sender.id !== chrome.runtime.id || !sender.tab) {
     reply({ ok: false });
@@ -28,7 +28,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       });
       reply({ ok: true });
     } catch (err) {
-      console.warn('Atlas Grab: hover save failed', err);
+      console.warn('Dexter: hover save failed', err);
       reply({ ok: false });
     }
   })();

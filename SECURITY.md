@@ -12,4 +12,4 @@ Include what you found, the steps to reproduce it, and the impact you expect. Yo
 
 ## Scope
 
-In scope: anything that lets a web page abuse Atlas Grab, for example to read data from other sites, trigger downloads without the user acting, or run code in the extension's context.
+In scope: anything that lets a web page abuse Dexter, for example to read data from other sites, trigger downloads without the user acting, or run code in the extension's context.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Atlas Grab",
-  "version": "0.3.0",
+  "name": "Dexter",
+  "version": "0.4.0",
   "description": "Find every image, video, audio file and document on a page, then download what you pick, one by one or as a ZIP.",
   "permissions": [
     "activeTab",
@@ -13,7 +13,7 @@
     "<all_urls>"
   ],
   "action": {
-    "default_title": "Atlas Grab",
+    "default_title": "Dexter",
     "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -34,7 +34,7 @@
       "suggested_key": {
         "default": "Alt+Shift+G"
       },
-      "description": "Open Atlas Grab"
+      "description": "Open Dexter"
     }
   },
   "background": {

@@ -2,27 +2,27 @@
 
 <img src="icons/icon128.png" width="88" alt="">
 
-# Atlas Grab
+# Dexter
 
 **Find every image, video, audio file and document on a page, then download exactly what you want, one by one or as a single ZIP.**
 
-[![CI](https://github.com/Arax7X/atlas-grab/actions/workflows/ci.yml/badge.svg)](https://github.com/Arax7X/atlas-grab/actions/workflows/ci.yml)
+[![CI](https://github.com/Arax7X/dexter/actions/workflows/ci.yml/badge.svg)](https://github.com/Arax7X/dexter/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-7fdcef)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-ef6f86)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img src="docs/gallery.png" alt="Atlas Grab gallery view" width="860">
+<img src="docs/gallery.png" alt="Dexter gallery view" width="860">
 
 </div>
 
-## Why Atlas Grab
+## Why Dexter
 
-Most "download all images" extensions miss half the page or ask to read every site you visit. Atlas Grab looks deeper, asks for less, and keeps your downloads organised.
+Most "download all images" extensions miss half the page or ask to read every site you visit. Dexter looks deeper, asks for less, and keeps your downloads organised.
 
 | | |
 | --- | --- |
 | 🔍 **Deep scan** | `<img>` tags, the largest `srcset` / `<picture>` variant, lazy-load attributes, CSS backgrounds, video and audio sources, posters, Open Graph images, file links (PDF, ZIP, CSV, Office…), including content inside iframes |
-| 🗂️ **Tidy downloads** | Saved to a folder you choose, for example `Atlas Grab/{domain}/{date}`, with clean file names and duplicates numbered automatically |
+| 🗂️ **Tidy downloads** | Saved to a folder you choose, for example `Dexter/{domain}/{date}`, with clean file names and duplicates numbered automatically |
 | 🖱️ **Hover to save** | Optional: a small **Save** button appears in the corner of any large image you hover over, so one click saves it |
 | 📦 **One-click ZIP** | A built-in ZIP writer bundles your selection into one file. It fetches 4 files at a time, shows progress, and skips any that fail |
 | 🔒 **Private by design** | No tracking, and no access to the sites you visit unless you switch on a feature that needs it. See the [privacy policy](PRIVACY.md) |
@@ -30,9 +30,9 @@ Most "download all images" extensions miss half the page or ask to read every si
 
 ## Usage
 
-<img src="docs/popup.png" alt="Atlas Grab popup" width="300" align="right">
+<img src="docs/popup.png" alt="Dexter popup" width="300" align="right">
 
-1. Click the Atlas Grab icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) on any page.
+1. Click the Dexter icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) on any page.
 2. Filter by type, or search by file name or alt text.
 3. Select what you want and click **Download**, or open the **Gallery** for a bigger view, a minimum-size slider, sorting and **Save as ZIP**.
 
@@ -47,7 +47,7 @@ Most "download all images" extensions miss half the page or ask to read every si
 
 Set the file types, the minimum image size and the download folder in **Settings**.
 
-**Hover button.** Turn on **Show a Save button when you hover over an image** in Settings. After that, hovering over any image of at least 120px (you can change the size) shows a Save button, and one click saves the image to your Atlas Grab folder.
+**Hover button.** Turn on **Show a Save button when you hover over an image** in Settings. After that, hovering over any image of at least 120px (you can change the size) shows a Save button, and one click saves the image to your Dexter folder.
 
 <img src="docs/hover.png" alt="The hover Save button in the corner of an image" width="440">
 
@@ -55,7 +55,7 @@ Set the file types, the minimum image size and the download folder in **Settings
 
 ## Install
 
-**From a release:** download the latest `atlas-grab-x.y.z.zip` from [Releases](https://github.com/Arax7X/atlas-grab/releases), unzip it, then load the folder as described below.
+**From a release:** download the latest `dexter-x.y.z.zip` from [Releases](https://github.com/Arax7X/dexter/releases), unzip it, then load the folder as described below.
 
 **From source:**
 
@@ -69,7 +69,7 @@ It works in Chrome, Edge, Brave, Arc and other Chromium browsers.
 
 | Permission | Why |
 | --- | --- |
-| `activeTab` + `scripting` | Scan the current tab, only when you open Atlas Grab |
+| `activeTab` + `scripting` | Scan the current tab, only when you open Dexter |
 | `downloads` | Save the files you pick |
 | `storage` | Remember your settings and the latest scan |
 | Optional site access | Asked for only when you first save a ZIP or switch on the hover button, and you can decline. Switching the hover button off gives it back |
@@ -81,7 +81,7 @@ npm install
 npm run check      # syntax, manifest and version checks
 npm test           # unit tests (ZIP writer, file naming, filters)
 npm run test:e2e   # loads the extension in real Chrome and tests it end to end
-npm run pack       # builds dist/atlas-grab-<version>.zip
+npm run pack       # builds dist/dexter-<version>.zip
 ```
 
 ```
@@ -106,7 +106,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and the release process. T
 
 ## Limits
 
-Some sites stream video through `blob:` URLs or HLS (`.m3u8`) playlists. Those can't be saved as one file, so Atlas Grab skips `blob:` URLs and lists `.m3u8` links without a preview. Only download content you have the right to save.
+Some sites stream video through `blob:` URLs or HLS (`.m3u8`) playlists. Those can't be saved as one file, so Dexter skips `blob:` URLs and lists `.m3u8` links without a preview. Only download content you have the right to save.
 
 ## License
 
