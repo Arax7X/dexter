@@ -1,6 +1,6 @@
 {
   "name": "dexter",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Chrome extension that finds and downloads the media on any page.",
   "type": "module",
@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.js",
     "test:e2e": "node test/e2e/run.mjs",
     "check": "node scripts/check.mjs",
-    "pack": "node scripts/pack.mjs"
+    "pack": "node scripts/pack.mjs",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox --output text"
   },
   "author": "Anastacia (Arax7X)",
   "license": "MIT",

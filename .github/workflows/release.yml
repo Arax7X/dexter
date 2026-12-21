@@ -42,6 +42,8 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.path }}
       - run: npm run pack
+      - name: Validate the Firefox build with Mozilla's add-on linter
+        run: npx -y web-ext@10 lint --source-dir dist/firefox --output text
       - name: Check tag matches manifest version
         run: |
           VERSION=$(node -p "require('./manifest.json').version")

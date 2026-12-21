@@ -55,15 +55,20 @@ Set the file types, the minimum image size and the download folder in **Settings
 
 ## Install
 
-**From a release:** download the latest `dexter-x.y.z.zip` from [Releases](https://github.com/Arax7X/dexter/releases), unzip it, then load the folder as described below.
+**Chrome, Edge, Brave, Arc and other Chromium browsers**
 
-**From source:**
-
-1. Clone this repository.
+1. Download `dexter-x.y.z.zip` from the latest [release](https://github.com/Arax7X/dexter/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder.
+3. Click **Load unpacked** and select the unzipped folder.
 
-It works in Chrome, Edge, Brave, Arc and other Chromium browsers.
+**Firefox 140 or later (experimental)**
+
+1. Download `dexter-firefox-x.y.z.zip` from the latest [release](https://github.com/Arax7X/dexter/releases/latest).
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick the ZIP.
+
+The Firefox build passes Mozilla's add-on linter on every push, but it hasn't been through the end-to-end browser tests yet, so please [report anything odd](https://github.com/Arax7X/dexter/issues).
+
+A Chrome Web Store listing is prepared in [`store/`](store/LISTING.md): images, description and permission justifications.
 
 ## Permissions
 
@@ -81,7 +86,8 @@ npm install
 npm run check      # syntax, manifest and version checks
 npm test           # unit tests (ZIP writer, file naming, filters)
 npm run test:e2e   # loads the extension in real Chrome and tests it end to end
-npm run pack       # builds dist/dexter-<version>.zip
+npm run pack       # builds the Chrome and Firefox ZIPs in dist/
+npm run lint:firefox  # checks the Firefox build with Mozilla's add-on linter
 ```
 
 ```
@@ -101,8 +107,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and the release process. T
 
 - [x] Hover button to save a single image straight from the page
 - [ ] Remember selections per site
-- [ ] Firefox build
-- [ ] Chrome Web Store listing
+- [x] Firefox build (experimental)
+- [ ] Publish on the Chrome Web Store and Firefox Add-ons (listing ready in `store/`)
 
 ## Limits
 

@@ -4,6 +4,12 @@ All notable changes to Dexter (called Atlas Grab before 0.4.0) are listed here. 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
+### Added
+- Firefox build (experimental, Firefox 140+): every release now ships `dexter-firefox-<version>.zip`, checked with Mozilla's add-on linter in CI.
+- Chrome Web Store listing kit in `store/`: 1280×800 screenshots and a promo tile generated from the real extension, plus the description, permission justifications and privacy answers.
+
 ## [0.4.0] - 2026-12-21
 
 ### Changed
@@ -40,7 +46,8 @@ All notable changes to Dexter (called Atlas Grab before 0.4.0) are listed here. 
 ### Added
 - First release: page scanner, popup, gallery with ZIP export, and settings.
 
-[Unreleased]: https://github.com/Arax7X/dexter/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Arax7X/dexter/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Arax7X/dexter/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Arax7X/dexter/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Arax7X/dexter/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Arax7X/dexter/compare/v0.1.0...v0.2.0

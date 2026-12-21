@@ -5,7 +5,7 @@
 //   SCREENSHOTS=1 npm run test:e2e   (also refreshes docs/*.png)
 
 import { createServer } from 'node:http';
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,7 +160,10 @@ try {
     const checked = await popup.$$eval('.card[aria-checked="true"]', (c) => c.length);
     assert.equal(checked, 2);
     assert.equal(await popup.$eval('#download', (b) => b.textContent), 'Download 2');
-    if (process.env.SCREENSHOTS) await popup.screenshot({ path: join(root, 'docs/popup.png') });
+    if (process.env.SCREENSHOTS) {
+      const height = await popup.evaluate(() => Math.ceil(document.querySelector('footer').getBoundingClientRect().bottom));
+      await popup.screenshot({ path: join(root, 'docs/popup.png'), clip: { x: 0, y: 0, width: 400, height } });
+    }
     await popup.close();
   });
 
@@ -238,6 +241,52 @@ try {
     await options.goto(extUrl('options.html'));
     await sleep(300);
     await options.screenshot({ path: join(root, 'docs/settings.png') });
+
+    // Chrome Web Store images: 1280x800 screenshots and the 440x280 promo tile (JPEG, no alpha).
+    const store = join(root, 'store');
+    mkdirSync(store, { recursive: true });
+    const shot = (p, name) => p.screenshot({ path: join(store, name), type: 'jpeg', quality: 92 });
+    const toData = (file) => `data:image/png;base64,${readFileSync(file).toString('base64')}`;
+    const frame = await browser.newPage();
+    await frame.setViewport({ width: 1280, height: 800 });
+    await frame.goto(`${origin}/index.html`, { waitUntil: 'networkidle0' });
+    const backdrop = `data:image/jpeg;base64,${Buffer.from(await frame.screenshot({ type: 'jpeg', quality: 90 })).toString('base64')}`;
+    const compose = (title, image, width) => `<!doctype html><body style="margin:0;width:1280px;height:800px;position:relative;background:#0b0d1a;font-family:-apple-system,'Segoe UI',Inter,sans-serif;overflow:hidden">
+      <img src="${backdrop}" style="position:absolute;inset:0;width:1280px;height:800px;filter:brightness(.28) blur(6px);transform:scale(1.04)">
+      <div style="position:absolute;left:72px;top:250px;width:560px;color:#e8ebff">
+        <div style="font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.25em;color:#7fdcef">DEXTER</div>
+        <div style="font-size:44px;font-weight:700;line-height:1.15;margin-top:18px">${title}</div>
+      </div>
+      <img src="${image}" style="position:absolute;right:96px;top:50%;transform:translateY(-50%);width:${width}px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(127,220,239,.25)">
+    </body>`;
+    await frame.setContent(compose('Every image, video and file on the page, in one click.', toData(join(root, 'docs/popup.png')), 420));
+    await shot(frame, '1-popup.jpg');
+
+    await gallery.bringToFront();
+    await gallery.setViewport({ width: 1280, height: 800 });
+    await gallery.evaluate(() => window.scrollTo(0, 0));
+    await sleep(200);
+    await shot(gallery, '2-gallery.jpg');
+
+    await frame.bringToFront();
+    await frame.setContent(compose('Hover any image and save it straight away.', toData(join(root, 'docs/hover.png')), 520));
+    await shot(frame, '3-hover.jpg');
+
+    await options.bringToFront();
+    await options.setViewport({ width: 1280, height: 800 });
+    await sleep(200);
+    await shot(options, '4-settings.jpg');
+
+    const icon = toData(join(root, 'icons/icon128.png'));
+    await frame.bringToFront();
+    await frame.setViewport({ width: 440, height: 280 });
+    await frame.setContent(`<!doctype html><body style="margin:0;width:440px;height:280px;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box;font-family:-apple-system,'Segoe UI',Inter,sans-serif;color:#e8ebff;
+      background:radial-gradient(420px 220px at 90% -10%,rgba(127,220,239,.28),transparent),radial-gradient(380px 220px at 0% 120%,rgba(239,111,134,.28),transparent),#0b0d1a">
+      <img src="${icon}" width="96" height="96">
+      <div><div style="font-size:40px;font-weight:750;letter-spacing:-.01em">Dexter</div>
+      <div style="font-size:16px;line-height:1.35;color:#b9bfe6;margin-top:6px">Find and download every image, video and file on a page.</div></div>
+    </body>`);
+    await shot(frame, 'promo-440x280.jpg');
   }
 } finally {
   await browser.close();
