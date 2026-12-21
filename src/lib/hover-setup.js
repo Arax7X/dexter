@@ -43,6 +43,8 @@ export async function setHoverEnabled(on) {
     await register();
   } else {
     await unregister();
+    // Give the site access back. Save as ZIP will simply ask again if needed.
+    await chrome.permissions.remove(ORIGINS).catch(() => {});
   }
   await saveSettings({ ...settings, hoverButton: on });
   return on;
