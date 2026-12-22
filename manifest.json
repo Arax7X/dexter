@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Dexter",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Find every image, video, audio file and document on a page, then download what you pick, one by one or as a ZIP.",
   "permissions": [
     "activeTab",

@@ -4,6 +4,15 @@ All notable changes to Dexter (called Atlas Grab before 0.4.0) are listed here. 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
+### Added
+- **Copy links** in the gallery and the popup (⧉): copies the addresses of the selected items, or of everything shown if nothing is selected.
+- **Export CSV** in the gallery: saves a spreadsheet with each item's address, type, size, description and where on the page it was found.
+
+### Security
+- Exported CSV cells that start with `=`, `+`, `-` or `@` are defused, so text from a web page can't run as a spreadsheet formula.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added
@@ -46,7 +55,8 @@ All notable changes to Dexter (called Atlas Grab before 0.4.0) are listed here. 
 ### Added
 - First release: page scanner, popup, gallery with ZIP export, and settings.
 
-[Unreleased]: https://github.com/Arax7X/dexter/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Arax7X/dexter/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Arax7X/dexter/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Arax7X/dexter/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Arax7X/dexter/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Arax7X/dexter/compare/v0.2.0...v0.3.0

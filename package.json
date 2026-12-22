@@ -1,6 +1,6 @@
 {
   "name": "dexter",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Chrome extension that finds and downloads the media on any page.",
   "type": "module",

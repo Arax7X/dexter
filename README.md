@@ -24,6 +24,7 @@ Most "download all images" extensions miss half the page or ask to read every si
 | 🔍 **Deep scan** | `<img>` tags, the largest `srcset` / `<picture>` variant, lazy-load attributes, CSS backgrounds, video and audio sources, posters, Open Graph images, file links (PDF, ZIP, CSV, Office…), including content inside iframes |
 | 🗂️ **Tidy downloads** | Saved to a folder you choose, for example `Dexter/{domain}/{date}`, with clean file names and duplicates numbered automatically |
 | 🖱️ **Hover to save** | Optional: a small **Save** button appears in the corner of any large image you hover over, so one click saves it |
+| 📋 **Export the list** | Copy every link to the clipboard, or save a CSV with each item's address, type, size and description, ready for a spreadsheet |
 | 📦 **One-click ZIP** | A built-in ZIP writer bundles your selection into one file. It fetches 4 files at a time, shows progress, and skips any that fail |
 | 🔒 **Private by design** | No tracking, and no access to the sites you visit unless you switch on a feature that needs it. See the [privacy policy](PRIVACY.md) |
 | ⌨️ **Keyboard first** | Every control works with the keyboard and a screen reader |
@@ -34,7 +35,7 @@ Most "download all images" extensions miss half the page or ask to read every si
 
 1. Click the Dexter icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) on any page.
 2. Filter by type, or search by file name or alt text.
-3. Select what you want and click **Download**, or open the **Gallery** for a bigger view, a minimum-size slider, sorting and **Save as ZIP**.
+3. Select what you want and click **Download**, or open the **Gallery** for a bigger view, a minimum-size slider, sorting, **Save as ZIP**, **Copy links** and **Export CSV**.
 
 **Popup shortcuts**
 

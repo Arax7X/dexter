@@ -1,6 +1,7 @@
 import { countByKind, downloadItems, filterItems, getScan, hostOf, loadSettings, scanTab } from './lib/core.js';
 import { fileNameFor, folderFor, uniqueNames } from './lib/files.js';
 import { createZip } from './lib/zip.js';
+import { toCsv, toLinks } from './lib/export.js';
 import { renderChips, renderGrid } from './render.js';
 
 const $ = (id) => document.getElementById(id);
@@ -139,6 +140,46 @@ async function saveZip() {
   updateActions();
 }
 
+/** The selection, or everything currently shown when nothing is selected. */
+function exportTarget() {
+  const picked = selectedItems();
+  return picked.length ? picked : visible();
+}
+
+async function copyLinks() {
+  const items = exportTarget();
+  const text = toLinks(items);
+  const count = text ? text.split('\n').length : 0;
+  if (!count) {
+    job('There are no links to copy here.', 0);
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    job(`Copied ${count} link${count === 1 ? '' : 's'}`, 1);
+  } catch {
+    job("Couldn't reach the clipboard. Try Export CSV instead.", 0);
+  }
+}
+
+async function exportCsv() {
+  const items = exportTarget();
+  if (!items.length) {
+    job('There is nothing to export here.', 0);
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([toCsv(items)], { type: 'text/csv;charset=utf-8' }));
+  const folder = folderFor(state.settings.folderTemplate, state.scan.pageUrl);
+  const host = hostOf(state.scan.pageUrl) || 'page';
+  await chrome.downloads.download({
+    url,
+    filename: `${folder ? folder + '/' : ''}${host}-media-list.csv`,
+    conflictAction: 'uniquify'
+  });
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  job(`Exported ${items.length} item${items.length === 1 ? '' : 's'} to CSV`, 1);
+}
+
 async function rescan() {
   try {
     state.scan = await scanTab(tabId);
@@ -199,6 +240,8 @@ async function init() {
     updateActions();
   });
   $('zip').addEventListener('click', saveZip);
+  $('copy-links').addEventListener('click', copyLinks);
+  $('export-csv').addEventListener('click', exportCsv);
 }
 
 init();

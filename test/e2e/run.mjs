@@ -144,6 +144,30 @@ try {
     assert.match(status, /ZIP saved/);
   });
 
+  await step('exports the list as CSV and copies links', async () => {
+    await gallery.click('#select-none');
+    await gallery.click('#export-csv');
+    let csvName;
+    for (let i = 0; i < 40 && !csvName; i++) {
+      await sleep(150);
+      csvName = readdirSync(downloads, { recursive: true }).find((f) => f.endsWith('.csv')); // test-mode Chrome saves under random ids
+    }
+    assert.ok(csvName, `no CSV was downloaded: ${readdirSync(downloads, { recursive: true }).join(', ')} / ${await gallery.$eval('#job-text', (e) => e.textContent)}`);
+    const csv = readFileSync(join(downloads, csvName), 'utf8');
+    const lines = csv.trimEnd().split('\r\n');
+    assert.equal(lines[0], 'url,type,width,height,description,source');
+    assert.ok(lines.some((l) => l.includes('/field-notes.pdf,file,')), 'PDF row missing');
+    assert.ok(lines.length >= 9, `expected a row per item, got ${lines.length - 1}`);
+
+    const ctx = browser.defaultBrowserContext();
+    await ctx.overridePermissions(gallery.url().split('/src/')[0], ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write']);
+    await gallery.click('#copy-links');
+    await sleep(200);
+    const clip = await gallery.evaluate(() => navigator.clipboard.readText());
+    assert.ok(clip.split('\n').length >= 8 && clip.includes('/blue-giant.jpg'), `clipboard: ${clip.slice(0, 120)}`);
+    assert.match(await gallery.$eval('#job-text', (e) => e.textContent), /Copied \d+ links/);
+  });
+
   await step('popup works with the keyboard', async () => {
     const popup = await browser.newPage();
     await popup.setViewport({ width: 400, height: 600 });

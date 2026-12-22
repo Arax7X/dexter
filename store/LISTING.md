@@ -32,6 +32,7 @@ SAVE IT YOUR WAY
 • Select items in the popup and download them, or open the full gallery
 • Filter by type, search by name, sort by size, hide small icons with a size slider
 • Bundle a selection into one ZIP file with a progress bar
+• Copy all the links, or export the list as a CSV spreadsheet
 • Optional hover button: hover over any large image and click Save
 • Files go into a tidy folder you choose, such as Dexter/example.com/2026-12-21, with clean names
 

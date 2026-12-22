@@ -39,3 +39,40 @@ test('filterItems applies kind, size and search filters', () => {
   assert.equal(filterItems(items, { kinds: { image: true, video: false } }).length, 3);
   assert.deepEqual(countByKind(items), { all: 4, image: 3, video: 1, audio: 0, document: 0 });
 });
+
+import { csvCell, toCsv, toLinks } from '../src/lib/export.js';
+
+test('csvCell quotes, escapes and defuses formulas', () => {
+  assert.equal(csvCell('plain'), 'plain');
+  assert.equal(csvCell('a,b'), '"a,b"');
+  assert.equal(csvCell('say "hi"'), '"say ""hi"""');
+  assert.equal(csvCell('line\nbreak'), '"line\nbreak"');
+  assert.equal(csvCell('=HYPERLINK("x")'), `"'=HYPERLINK(""x"")"`);
+  assert.equal(csvCell('-5'), "'-5");
+  assert.equal(csvCell(1600), '1600');
+  assert.equal(csvCell(undefined), '');
+});
+
+test('toCsv writes a header and one row per item', () => {
+  const csv = toCsv([
+    { url: 'https://x.com/a.jpg', kind: 'image', width: 800, height: 600, alt: 'Sunset, beach', source: 'img' },
+    { url: 'https://x.com/r.pdf', kind: 'document', width: 0, height: 0, alt: '', source: 'link' },
+    { url: 'data:image/png;base64,AAAA', kind: 'image', width: 1, height: 1, alt: '', source: 'img' }
+  ]);
+  const lines = csv.trimEnd().split('\r\n');
+  assert.equal(lines[0], 'url,type,width,height,description,source');
+  assert.equal(lines[1], 'https://x.com/a.jpg,image,800,600,"Sunset, beach",img');
+  assert.equal(lines[2], 'https://x.com/r.pdf,file,,,,link');
+  assert.equal(lines[3], '(embedded data),image,1,1,,img');
+});
+
+test('toLinks lists real links only', () => {
+  assert.equal(
+    toLinks([
+      { url: 'https://x.com/a.jpg' },
+      { url: 'data:image/png;base64,AAAA' },
+      { url: 'https://x.com/b.mp4' }
+    ]),
+    'https://x.com/a.jpg\nhttps://x.com/b.mp4'
+  );
+});

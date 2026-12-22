@@ -1,5 +1,6 @@
 import { countByKind, downloadItems, filterItems, getScan, hostOf, loadSettings, scanTab } from './lib/core.js';
 import { renderChips, renderGrid } from './render.js';
+import { toLinks } from './lib/export.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -94,6 +95,18 @@ async function init() {
     render();
   });
   $('rescan').addEventListener('click', scan);
+  $('copy').addEventListener('click', async () => {
+    const picked = state.scan.items.filter((i) => state.selected.has(i.url));
+    const text = toLinks(picked.length ? picked : visible());
+    const count = text ? text.split('\n').length : 0;
+    try {
+      if (count) await navigator.clipboard.writeText(text);
+      $('selected').textContent = count ? `Copied ${count} link${count === 1 ? '' : 's'}` : 'No links to copy';
+    } catch {
+      $('selected').textContent = "Couldn't copy";
+    }
+    setTimeout(updateFooter, 1800);
+  });
   $('options').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('toggle-all').addEventListener('click', () => {
     const items = visible();
